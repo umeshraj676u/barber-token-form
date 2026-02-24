@@ -1,76 +1,81 @@
-# barber-token-form
+# Barber Token Form - JWT Login System
 
-💈 Barber Token Form
+This project now includes a complete **React + Node.js login system** using **JWT authentication**.
 
-A simple web-based application to manage customer tokens for a barber shop.
-Customers can enter their details, select a service, and get a token number for their appointment. This helps reduce waiting time and improves shop management.
+## Stack
 
-🚀 Features
+- **Frontend:** React + Vite + React Router
+- **Backend:** Node.js + Express
+- **Auth:** JWT + bcrypt password hashing
+- **Storage:** Local JSON file for users (`server/src/data/users.json`)
 
-✅ Customer registration form
+## Features
 
-✅ Collects customer details:
+- User registration with validation
+- Secure password hashing (`bcryptjs`)
+- User login with JWT token generation
+- Protected route (`/dashboard`) in React
+- Token validation endpoint (`/api/auth/me`)
+- Persistent login state in `localStorage`
+- Logout support
 
-Name
+## Project Structure
 
-Phone Number
-
-Service Type (Haircut, Beard, Facial, Massage, etc.)
-
-✅ Automatically generates token number
-
-✅ Displays token confirmation
-
-✅ Responsive UI
-
-✅ Easy to use interface
-
-🛠️ Tech Stack
-
-Frontend: HTML, CSS, JavaScript
-
-Styling: CSS / Bootstrap (if used)
-
-Logic: JavaScript
-
-Optional Backend (Future): Node.js / Java / Database
-
-📂 Project Structure
+```txt
 barber-token-form/
-│
-├── index.html
-├── style.css
-├── script.js
-└── README.md
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+├── server/
+│   ├── src/
+│   │   ├── data/
+│   │   ├── middleware/
+│   │   └── index.js
+│   ├── .env.example
+│   └── package.json
+└── package.json
+```
 
-⚙️ How to Run the Project
+## Setup
 
+1. Install dependencies:
 
+```bash
+npm install
+```
 
+2. Configure backend environment:
 
-Open the project folder.
+```bash
+cp server/.env.example server/.env
+```
 
-Double-click index.html or open it in any browser.
+Update `server/.env` with a strong `JWT_SECRET`.
 
-Fill the form and generate a token.
+3. Start frontend + backend together:
 
-📸 Screenshots
+```bash
+npm run dev
+```
 
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:5000`
 
+## API Endpoints
 
-🎯 Future Improvements
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me` (requires `Authorization: Bearer <token>`)
+- `GET /api/health`
 
-🔹 Store customer data in database
+## Production Build
 
-🔹 Admin dashboard to manage tokens
-
-🔹 Time slot scheduling
-
-🔹 SMS notification
-
-🔹 Online booking
-
-🤝 Contributing
-
-Pull requests are welcome.
-For major changes, please open an issue first.
+```bash
+npm run build
+npm run start
+```
